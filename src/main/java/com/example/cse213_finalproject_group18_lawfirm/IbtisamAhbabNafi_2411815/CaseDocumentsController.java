@@ -320,7 +320,7 @@ public class CaseDocumentsController {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("MyCases-view.fxml")
+                    getClass().getResource("/com/example/cse213_finalproject_group18_lawfirm/MyCases-view.fxml")
             );
 
             Parent root = loader.load();

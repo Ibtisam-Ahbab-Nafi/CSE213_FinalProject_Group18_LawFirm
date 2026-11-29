@@ -92,22 +92,271 @@ public class ClientDashboardController {
     }
 
 
+
+    // These sections are listed in the sidebar, but dedicated screens
+    // are not included in the current project yet.
+    @FXML
+    private void handleAppointments() {
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/example/cse213_finalproject_group18_lawfirm/Appointment-view.fxml"
+                    )
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            AppointmentController controller =
+                    loader.getController();
+
+            // Pass logged-in client information
+            controller.setClient(client);
+
+            Stage stage =
+                    (Stage) appointmentsButton.getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle(
+                    "Law Firm Portal - Appointments"
+            );
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setTitle("Navigation Error");
+
+            alert.setHeaderText("Unable to open Appointments");
+
+            alert.setContentText(e.getMessage());
+
+            alert.showAndWait();
+
+        }
+    }
+
+
+    @FXML
+    private void handleMessages() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/example/cse213_finalproject_group18_lawfirm/Messages-view.fxml"
+                    )
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            MessagesController controller =
+                    loader.getController();
+
+            // Pass logged-in client information
+            controller.setClient(client);
+
+            Stage stage =
+                    (Stage) messagesButton.getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle(
+                    "Law Firm Portal - Messages"
+            );
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            Alert alert = new Alert(
+                    Alert.AlertType.ERROR
+            );
+
+            alert.setTitle("Navigation Error");
+
+            alert.setHeaderText(
+                    "Unable to open Messages"
+            );
+
+            alert.setContentText(e.getMessage());
+
+            alert.showAndWait();
+
+        }
+
+    }
+
+    @FXML
+    private void handleBilling() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/example/cse213_finalproject_group18_lawfirm/Billing-view.fxml"
+                    )
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            BillingController controller =
+                    loader.getController();
+
+            // Pass logged-in client information
+            controller.setClient(client);
+
+            Stage stage =
+                    (Stage) billingButton.getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle(
+                    "Law Firm Portal - Billing & Payments"
+            );
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            Alert alert = new Alert(
+                    Alert.AlertType.ERROR
+            );
+
+            alert.setTitle("Navigation Error");
+
+            alert.setHeaderText(
+                    "Unable to open Billing & Payments"
+            );
+
+            alert.setContentText(e.getMessage());
+
+            alert.showAndWait();
+
+        }
+
+    }
+
+    @FXML
+    private void handleFeedback() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/example/cse213_finalproject_group18_lawfirm/Feedback-view.fxml"
+                    )
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            FeedbackController controller =
+                    loader.getController();
+
+            // Pass logged-in client information
+            controller.setClient(client);
+
+            Stage stage =
+                    (Stage) feedbackButton.getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle(
+                    "Law Firm Portal - Feedback"
+            );
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            Alert alert = new Alert(
+                    Alert.AlertType.ERROR
+            );
+
+            alert.setTitle("Navigation Error");
+
+            alert.setHeaderText(
+                    "Unable to open Feedback"
+            );
+
+            alert.setContentText(e.getMessage());
+
+            alert.showAndWait();
+
+        }
+
+    }
+
+    private void showUnavailableSection(String sectionName) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(sectionName);
+        alert.setHeaderText(sectionName + " is not available yet");
+        alert.setContentText("This section is present in the sidebar, but its page has not been implemented in the current project.");
+        alert.showAndWait();
+    }
+
     @FXML
     private void handleLogout() {
 
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
 
         alert.setTitle("Logout Confirmation");
-        alert.setHeaderText("Are you sure you want to logout?");
-        alert.setContentText("You will be logged out of your Client account.");
+
+        alert.setHeaderText(
+                "Are you sure you want to logout?"
+        );
+
+        alert.setContentText(
+                "You will return to the Client Login page."
+        );
 
         alert.showAndWait().ifPresent(response -> {
 
             if (response == ButtonType.OK) {
 
-                Stage stage = (Stage) logoutButton.getScene().getWindow();
+                try {
 
-                stage.close();
+                    FXMLLoader loader = new FXMLLoader(
+                            getClass().getResource(
+                                    "/com/example/cse213_finalproject_group18_lawfirm/LoginView.fxml"
+                            )
+                    );
+
+                    Scene scene = new Scene(loader.load());
+
+                    Stage stage =
+                            (Stage) logoutButton.getScene().getWindow();
+
+                    stage.setScene(scene);
+
+                    stage.setTitle(
+                            "Law Firm Portal - Client Login"
+                    );
+
+                    stage.centerOnScreen();
+
+                } catch (IOException e) {
+
+                    e.printStackTrace();
+
+                    Alert error = new Alert(
+                            Alert.AlertType.ERROR
+                    );
+
+                    error.setTitle("Logout Error");
+
+                    error.setHeaderText(
+                            "Unable to return to Login"
+                    );
+
+                    error.setContentText(e.getMessage());
+
+                    error.showAndWait();
+
+                }
 
             }
 
@@ -115,14 +364,13 @@ public class ClientDashboardController {
 
     }
 
-
     @FXML
     private void handleConsultation() {
 
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("Consultation-view.fxml")
+                    getClass().getResource("/com/example/cse213_finalproject_group18_lawfirm/Consultation-view.fxml")
             );
 
             Scene scene = new Scene(loader.load());
@@ -154,7 +402,7 @@ public class ClientDashboardController {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("MyCases-view.fxml")
+                    getClass().getResource("/com/example/cse213_finalproject_group18_lawfirm/MyCases-view.fxml")
             );
 
             Scene scene = new Scene(loader.load());
@@ -184,7 +432,7 @@ public class ClientDashboardController {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("MyDocuments-view.fxml")
+                    getClass().getResource("/com/example/cse213_finalproject_group18_lawfirm/MyDocuments-view.fxml")
             );
 
             Scene scene = new Scene(loader.load());

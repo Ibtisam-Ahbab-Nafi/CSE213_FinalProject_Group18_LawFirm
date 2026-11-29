@@ -338,7 +338,7 @@ public class MyDocumentsController {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("Client-view.fxml")
+                    getClass().getResource("/com/example/cse213_finalproject_group18_lawfirm/Client-view.fxml")
             );
 
             Scene scene = new Scene(loader.load());

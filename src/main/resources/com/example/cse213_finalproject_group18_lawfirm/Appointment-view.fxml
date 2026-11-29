@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefWidth="1000.0"
+            prefHeight="650.0"
+            minWidth="900.0"
+            minHeight="580.0"
+            style="-fx-background-color: #F5F7FA;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.IbtisamAhbabNafi_2411815.AppointmentController">
+
+    <!-- HEADER -->
+
+    <AnchorPane prefHeight="80.0"
+                style="-fx-background-color: white;
+                       -fx-border-color: transparent transparent #E4E7EC transparent;"
+                AnchorPane.topAnchor="0.0"
+                AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0">
+
+        <VBox spacing="5.0"
+              AnchorPane.leftAnchor="25.0"
+              AnchorPane.topAnchor="17.0">
+
+            <Label text="Appointment Management"
+                   style="-fx-font-size: 21px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <Label text="Manage your legal consultation appointments."
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #667085;"/>
+
+        </VBox>
+
+    </AnchorPane>
+
+    <!-- MAIN CONTENT -->
+
+    <VBox spacing="18.0"
+          AnchorPane.topAnchor="100.0"
+          AnchorPane.leftAnchor="22.0"
+          AnchorPane.rightAnchor="22.0"
+          AnchorPane.bottomAnchor="18.0">
+
+        <!-- SUMMARY CARDS -->
+
+        <HBox spacing="12.0"
+              prefHeight="90.0">
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Total Appointments"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="totalAppointmentsLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #102A4C;"/>
+
+            </VBox>
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Pending"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="pendingLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #D68B19;"/>
+
+            </VBox>
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Confirmed"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="confirmedLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #219653;"/>
+
+            </VBox>
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Cancelled"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="cancelledLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #D14343;"/>
+
+            </VBox>
+
+        </HBox>
+
+        <!-- APPOINTMENT TABLE CONTAINER -->
+
+        <VBox spacing="12.0"
+              VBox.vgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 10px;
+                     -fx-border-color: #DCE2EA;
+                     -fx-border-radius: 10px;
+                     -fx-padding: 16px;">
+
+            <HBox alignment="CENTER_LEFT">
+
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="My Appointments"
+                           style="-fx-font-size: 16px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #102A4C;"/>
+
+                    <Label text="Select an appointment to manage it."
+                           style="-fx-font-size: 10px;
+                                  -fx-text-fill: #667085;"/>
+
+                </VBox>
+
+                <Button text="Refresh"
+                        onAction="#handleRefresh"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+            <!-- TABLE -->
+
+            <TableView fx:id="appointmentsTable"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="appointmentIdColumn"
+                                 text="Appointment ID"
+                                 prefWidth="115.0"/>
+
+                    <TableColumn fx:id="practiceAreaColumn"
+                                 text="Practice Area"
+                                 prefWidth="105.0"/>
+
+                    <TableColumn fx:id="lawyerColumn"
+                                 text="Lawyer"
+                                 prefWidth="95.0"/>
+
+                    <TableColumn fx:id="dateColumn"
+                                 text="Date"
+                                 prefWidth="100.0"/>
+
+                    <TableColumn fx:id="timeColumn"
+                                 text="Time"
+                                 prefWidth="85.0"/>
+
+                    <TableColumn fx:id="methodColumn"
+                                 text="Method"
+                                 prefWidth="80.0"/>
+
+                    <TableColumn fx:id="statusColumn"
+                                 text="Status"
+                                 prefWidth="85.0"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="No appointments found."
+                           style="-fx-text-fill: #98A2B3;"/>
+                </placeholder>
+
+            </TableView>
+
+            <!-- STATUS MESSAGE -->
+
+            <Label fx:id="statusLabel"
+                   text="Appointment records"
+                   wrapText="true"
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #667085;"/>
+
+            <!-- ACTION BUTTONS -->
+
+            <HBox spacing="10.0"
+                  alignment="CENTER_RIGHT">
+
+                <Button text="Back to Dashboard"
+                        fx:id="backButton"
+                        onAction="#handleBack"
+                        prefHeight="35.0"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+                <Button text="Reschedule"
+                        onAction="#handleReschedule"
+                        prefHeight="35.0"
+                        style="-fx-background-color: #2864B4;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 6px;"/>
+
+                <Button text="Cancel Appointment"
+                        onAction="#handleCancel"
+                        prefHeight="35.0"
+                        style="-fx-background-color: #C0392B;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

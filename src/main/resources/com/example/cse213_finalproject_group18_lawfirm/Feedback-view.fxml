@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefWidth="1000.0"
+            prefHeight="680.0"
+            minWidth="900.0"
+            minHeight="600.0"
+            style="-fx-background-color: #F5F7FA;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.IbtisamAhbabNafi_2411815.FeedbackController">
+
+    <!-- HEADER -->
+
+    <AnchorPane prefHeight="80.0"
+                style="-fx-background-color: white;
+                       -fx-border-color: transparent transparent #E4E7EC transparent;"
+                AnchorPane.topAnchor="0.0"
+                AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0">
+
+        <VBox spacing="5.0"
+              AnchorPane.leftAnchor="25.0"
+              AnchorPane.topAnchor="17.0">
+
+            <Label text="Feedback &amp; Reviews"
+                   style="-fx-font-size: 21px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <Label text="Share your experience with our legal services."
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #667085;"/>
+
+        </VBox>
+
+    </AnchorPane>
+
+    <!-- MAIN CONTENT -->
+
+    <VBox spacing="14.0"
+          AnchorPane.topAnchor="98.0"
+          AnchorPane.leftAnchor="22.0"
+          AnchorPane.rightAnchor="22.0"
+          AnchorPane.bottomAnchor="15.0">
+
+        <!-- FEEDBACK FORM -->
+
+        <VBox spacing="10.0"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 10px;
+                     -fx-border-color: #DCE2EA;
+                     -fx-border-radius: 10px;
+                     -fx-padding: 15px;">
+
+            <Label text="Submit Your Feedback"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <Label text="Your feedback helps us improve our services."
+                   style="-fx-font-size: 10px;
+                          -fx-text-fill: #667085;"/>
+
+            <!-- CATEGORY AND RATING -->
+
+            <GridPane hgap="15.0"
+                      vgap="8.0">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0"/>
+                    <ColumnConstraints percentWidth="50.0"/>
+                </columnConstraints>
+
+                <Label text="Feedback Category"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="0"
+                       style="-fx-font-size: 11px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #344054;"/>
+
+                <Label text="Service Rating"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="0"
+                       style="-fx-font-size: 11px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #344054;"/>
+
+                <ComboBox fx:id="categoryCombo"
+                          promptText="Select feedback category"
+                          maxWidth="Infinity"
+                          prefHeight="35.0"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1"/>
+
+                <ComboBox fx:id="ratingCombo"
+                          promptText="Select rating (1-5)"
+                          maxWidth="Infinity"
+                          prefHeight="35.0"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1"/>
+
+            </GridPane>
+
+            <!-- SUBJECT -->
+
+            <Label text="Feedback Subject"
+                   style="-fx-font-size: 11px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #344054;"/>
+
+            <TextField fx:id="subjectField"
+                       promptText="Enter a short feedback title"
+                       prefHeight="35.0"/>
+
+            <!-- COMMENTS -->
+
+            <Label text="Your Comments"
+                   style="-fx-font-size: 11px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #344054;"/>
+
+            <TextArea fx:id="commentsArea"
+                      promptText="Describe your experience with our services..."
+                      prefHeight="85.0"
+                      maxHeight="100.0"
+                      wrapText="true"/>
+
+            <!-- FORM BUTTONS -->
+
+            <HBox alignment="CENTER_RIGHT"
+                  spacing="10.0">
+
+                <Button text="Clear Form"
+                        onAction="#handleClear"
+                        prefHeight="34.0"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+                <Button fx:id="submitButton"
+                        text="Submit Feedback"
+                        onAction="#handleSubmit"
+                        prefHeight="34.0"
+                        style="-fx-background-color: #2864B4;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- FEEDBACK HISTORY -->
+
+        <VBox spacing="9.0"
+              VBox.vgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 10px;
+                     -fx-border-color: #DCE2EA;
+                     -fx-border-radius: 10px;
+                     -fx-padding: 13px;">
+
+            <HBox alignment="CENTER_LEFT">
+
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="My Feedback History"
+                           style="-fx-font-size: 15px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #102A4C;"/>
+
+                    <Label text="Review your previously submitted feedback."
+                           style="-fx-font-size: 10px;
+                                  -fx-text-fill: #667085;"/>
+
+                </VBox>
+
+                <Button text="Refresh"
+                        onAction="#handleRefresh"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+            <!-- FEEDBACK TABLE -->
+
+            <TableView fx:id="feedbackTable"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="feedbackIdColumn"
+                                 text="Feedback ID"
+                                 prefWidth="110.0"/>
+
+                    <TableColumn fx:id="categoryColumn"
+                                 text="Category"
+                                 prefWidth="135.0"/>
+
+                    <TableColumn fx:id="subjectColumn"
+                                 text="Subject"
+                                 prefWidth="160.0"/>
+
+                    <TableColumn fx:id="ratingColumn"
+                                 text="Rating"
+                                 prefWidth="65.0"/>
+
+                    <TableColumn fx:id="dateColumn"
+                                 text="Submitted Date"
+                                 prefWidth="145.0"/>
+
+                    <TableColumn fx:id="feedbackStatusColumn"
+                                 text="Status"
+                                 prefWidth="90.0"/>
+
+                </columns>
+
+                <placeholder>
+
+                    <Label text="No feedback submissions found."
+                           style="-fx-text-fill: #98A2B3;"/>
+
+                </placeholder>
+
+            </TableView>
+
+            <!-- FEEDBACK DETAILS -->
+
+            <Label text="Selected Feedback Details"
+                   style="-fx-font-size: 12px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <TextArea fx:id="feedbackDetailsArea"
+                      editable="false"
+                      wrapText="true"
+                      prefHeight="65.0"
+                      maxHeight="85.0"
+                      promptText="Select a feedback record to view its details."/>
+
+            <!-- STATUS -->
+
+            <Label fx:id="statusLabel"
+                   text="Ready to receive your feedback."
+                   wrapText="true"
+                   style="-fx-font-size: 10px;
+                          -fx-text-fill: #667085;"/>
+
+            <!-- NAVIGATION -->
+
+            <HBox alignment="CENTER_RIGHT">
+
+                <Button fx:id="backButton"
+                        text="Back to Dashboard"
+                        onAction="#handleBack"
+                        prefHeight="34.0"
+                        style="-fx-background-color: #2864B4;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

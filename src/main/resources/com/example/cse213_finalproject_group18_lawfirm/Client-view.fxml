@@ -36,13 +36,13 @@
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
             <Button fx:id="documentsButton" text="▤   My Documents" onAction="#handleMyDocuments" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
-            <Button fx:id="appointmentsButton" text="▦   Appointments" prefHeight="36.0"
+            <Button fx:id="appointmentsButton" text="▦   Appointments" onAction="#handleAppointments" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
-            <Button fx:id="messagesButton" text="✉   Messages" prefHeight="36.0"
+            <Button fx:id="messagesButton" text="✉   Messages" onAction="#handleMessages" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
-            <Button fx:id="billingButton" text="▣   Billing &amp; Payments" prefHeight="36.0"
+            <Button fx:id="billingButton" text="▣   Billing &amp; Payments" onAction="#handleBilling" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
-            <Button fx:id="feedbackButton" text="☆   Feedback" prefHeight="36.0"
+            <Button fx:id="feedbackButton" text="☆   Feedback" onAction="#handleFeedback" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
         </VBox>
         <Button fx:id="logoutButton" text="↪   Logout" onAction="#handleLogout" prefHeight="36.0"

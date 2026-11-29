@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefWidth="1000.0"
+            prefHeight="650.0"
+            minWidth="900.0"
+            minHeight="580.0"
+            style="-fx-background-color: #F5F7FA;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.IbtisamAhbabNafi_2411815.BillingController">
+
+    <!-- HEADER -->
+
+    <AnchorPane prefHeight="80.0"
+                style="-fx-background-color: white;
+                       -fx-border-color: transparent transparent #E4E7EC transparent;"
+                AnchorPane.topAnchor="0.0"
+                AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0">
+
+        <VBox spacing="5.0"
+              AnchorPane.leftAnchor="25.0"
+              AnchorPane.topAnchor="17.0">
+
+            <Label text="Billing &amp; Payments"
+                   style="-fx-font-size: 21px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <Label text="View your invoices, payment records and outstanding balances."
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #667085;"/>
+
+        </VBox>
+
+    </AnchorPane>
+
+    <!-- MAIN CONTENT -->
+
+    <VBox spacing="16.0"
+          AnchorPane.topAnchor="100.0"
+          AnchorPane.leftAnchor="22.0"
+          AnchorPane.rightAnchor="22.0"
+          AnchorPane.bottomAnchor="18.0">
+
+        <!-- SUMMARY CARDS -->
+
+        <HBox spacing="12.0"
+              prefHeight="95.0">
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Total Invoices"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="totalInvoicesLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #102A4C;"/>
+
+            </VBox>
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Total Billed"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="totalBilledLabel"
+                       text="৳0.00"
+                       style="-fx-font-size: 19px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #2864B4;"/>
+
+            </VBox>
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Paid Amount"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="paidAmountLabel"
+                       text="৳0.00"
+                       style="-fx-font-size: 19px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #219653;"/>
+
+            </VBox>
+
+            <VBox spacing="8.0"
+                  alignment="CENTER_LEFT"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 9px;
+                         -fx-border-color: #DCE2EA;
+                         -fx-border-radius: 9px;
+                         -fx-padding: 12px;">
+
+                <Label text="Outstanding"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+                <Label fx:id="outstandingLabel"
+                       text="৳0.00"
+                       style="-fx-font-size: 19px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #D14343;"/>
+
+            </VBox>
+
+        </HBox>
+
+        <!-- INVOICE TABLE PANEL -->
+
+        <VBox spacing="10.0"
+              VBox.vgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 10px;
+                     -fx-border-color: #DCE2EA;
+                     -fx-border-radius: 10px;
+                     -fx-padding: 14px;">
+
+            <HBox alignment="CENTER_LEFT">
+
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Invoice History"
+                           style="-fx-font-size: 16px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #102A4C;"/>
+
+                    <Label text="Select an invoice to view its details."
+                           style="-fx-font-size: 10px;
+                                  -fx-text-fill: #667085;"/>
+
+                </VBox>
+
+                <Button text="Refresh"
+                        onAction="#handleRefresh"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+            <!-- INVOICE TABLE -->
+
+            <TableView fx:id="invoicesTable"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="invoiceIdColumn"
+                                 text="Invoice ID"
+                                 prefWidth="100.0"/>
+
+                    <TableColumn fx:id="caseIdColumn"
+                                 text="Case ID"
+                                 prefWidth="85.0"/>
+
+                    <TableColumn fx:id="issueDateColumn"
+                                 text="Issue Date"
+                                 prefWidth="100.0"/>
+
+                    <TableColumn fx:id="dueDateColumn"
+                                 text="Due Date"
+                                 prefWidth="100.0"/>
+
+                    <TableColumn fx:id="totalAmountColumn"
+                                 text="Total Amount"
+                                 prefWidth="115.0"/>
+
+                    <TableColumn fx:id="paidAmountColumn"
+                                 text="Paid Amount"
+                                 prefWidth="110.0"/>
+
+                    <TableColumn fx:id="invoiceStatusColumn"
+                                 text="Status"
+                                 prefWidth="90.0"/>
+
+                </columns>
+
+                <placeholder>
+
+                    <Label text="No invoice records found."
+                           style="-fx-text-fill: #98A2B3;"/>
+
+                </placeholder>
+
+            </TableView>
+
+            <!-- INVOICE DETAILS -->
+
+            <Label text="Selected Invoice Details"
+                   style="-fx-font-size: 13px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <TextArea fx:id="invoiceDetailsArea"
+                      editable="false"
+                      wrapText="true"
+                      prefHeight="110.0"
+                      maxHeight="130.0"
+                      promptText="Select an invoice to view its details."
+                      style="-fx-font-size: 11px;"/>
+
+            <!-- STATUS MESSAGE -->
+
+            <Label fx:id="statusLabel"
+                   text="Invoice records"
+                   style="-fx-font-size: 10px;
+                          -fx-text-fill: #667085;"/>
+
+            <!-- ACTION BUTTONS -->
+
+            <HBox spacing="10.0"
+                  alignment="CENTER_RIGHT">
+
+                <Button text="Clear Selection"
+                        onAction="#handleClearSelection"
+                        prefHeight="35.0"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+                <Button fx:id="backButton"
+                        text="Back to Dashboard"
+                        onAction="#handleBack"
+                        prefHeight="35.0"
+                        style="-fx-background-color: #2864B4;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

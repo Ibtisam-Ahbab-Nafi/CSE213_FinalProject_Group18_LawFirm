@@ -282,7 +282,7 @@ public class MyCasesController {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("Client-view.fxml")
+                    getClass().getResource("/com/example/cse213_finalproject_group18_lawfirm/Client-view.fxml")
             );
 
             Scene scene = new Scene(loader.load());
@@ -332,7 +332,7 @@ public class MyCasesController {
 
             // Load CaseDocuments FXML
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("CaseDocuments-view.fxml")
+                    getClass().getResource("/com/example/cse213_finalproject_group18_lawfirm/CaseDocuments-view.fxml")
             );
 
             Scene scene = new Scene(loader.load());
