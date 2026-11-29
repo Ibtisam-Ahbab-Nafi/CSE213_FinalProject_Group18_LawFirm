@@ -1,5 +1,5 @@
 
-package com.example.cse213_finalproject_group18_lawfirm;
+package com.example.cse213_finalproject_group18_lawfirm.IbtisamAhbabNafi_2411815;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -173,6 +173,45 @@ public class ClientDashboardController {
         } catch (IOException e) {
 
             e.printStackTrace();
+
+        }
+
+    }
+
+    @FXML
+    private void handleMyDocuments() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("MyDocuments-view.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            MyDocumentsController controller =
+                    loader.getController();
+
+            // Pass Client information
+            controller.setClient(client);
+
+            Stage stage = (Stage) documentsButton.getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Law Firm Portal - My Documents");
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setContentText(
+                    "Unable to open My Documents."
+            );
+
+            alert.showAndWait();
 
         }
 

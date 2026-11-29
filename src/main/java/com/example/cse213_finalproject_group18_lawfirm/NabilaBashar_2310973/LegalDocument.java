@@ -1,5 +1,7 @@
 package com.example.cse213_finalproject_group18_lawfirm.NabilaBashar_2310973;
 
+import java.time.LocalDateTime;
+
 public class LegalDocument {
     private int documentId;
     private String fileName;

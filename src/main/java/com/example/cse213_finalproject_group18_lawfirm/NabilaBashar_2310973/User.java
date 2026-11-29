@@ -9,13 +9,23 @@ public abstract class User implements Serializable {
     private String email;
     private String phone;
     private String passwordHash;
+    private String accountStatus;
 
-    public User(int userId, String fullName, String email, String phone, String passwordHash) {
+    // Default constructor for subclasses
+    protected User() {
+        this.accountStatus = "Active";
+    }
+
+    // Parameterized constructor
+    public User(int userId, String fullName, String email,
+                String phone, String passwordHash) {
+
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
         this.passwordHash = passwordHash;
+        this.accountStatus = "Active";
     }
 
     public boolean login(String email, String password) {
@@ -23,18 +33,18 @@ public abstract class User implements Serializable {
     }
 
     public void logout() {
-        system.out.println("User logged out.");
+        System.out.println("User logged out.");
     }
 
-    public void updateProfile(){
-        system.out.println("Profile updated.");
+    public void updateProfile() {
+        System.out.println("Profile updated.");
     }
 
-    public Boolean changePassword(){
+    public boolean changePassword() {
         return false;
     }
 
-
+    // Getters and Setters
 
     public int getUserId() {
         return userId;
@@ -84,7 +94,6 @@ public abstract class User implements Serializable {
         this.accountStatus = accountStatus;
     }
 
-
     @Override
     public String toString() {
         return "User{" +
@@ -92,9 +101,7 @@ public abstract class User implements Serializable {
                 ", fullName='" + fullName + '\'' +
                 ", email='" + email + '\'' +
                 ", phone='" + phone + '\'' +
-                ", passwordHash='" + passwordHash + '\'' +
                 ", accountStatus='" + accountStatus + '\'' +
                 '}';
     }
 }
-

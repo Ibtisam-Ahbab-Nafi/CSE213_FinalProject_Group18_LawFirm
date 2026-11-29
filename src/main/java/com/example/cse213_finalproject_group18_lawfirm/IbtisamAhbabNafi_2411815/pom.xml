@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.cse213_finalproject_group18_lawfirm/com.example.cse213_finalproject_group18_lawfirm.HelloApplication
+                                com.example.cse213_finalproject_group18_lawfirm/com.example.cse213_finalproject_group18_lawfirm.IbtisamAhbabNafi_2411815.HelloApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

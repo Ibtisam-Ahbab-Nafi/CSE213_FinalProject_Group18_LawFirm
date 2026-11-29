@@ -7,7 +7,7 @@
             style="-fx-background-color: #F5F7FA;"
             xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.cse213_finalproject_group18_lawfirm.MyCasesController">
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.IbtisamAhbabNafi_2411815.MyCasesController">
 
     <!-- HEADER -->
     <AnchorPane prefHeight="78.0"

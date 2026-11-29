@@ -1,5 +1,7 @@
 package com.example.cse213_finalproject_group18_lawfirm.NabilaBashar_2310973.RecordManager.ClientRecord;
 
+import java.time.LocalDateTime;
+
 public class ClientRecord {
     private int recordId;
     private int clientId;

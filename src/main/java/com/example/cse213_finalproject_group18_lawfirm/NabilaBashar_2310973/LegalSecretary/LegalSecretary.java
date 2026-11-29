@@ -2,11 +2,14 @@ package com.example.cse213_finalproject_group18_lawfirm.NabilaBashar_2310973.Leg
 
 import java.io.Serializable;
 
+import com.example.cse213_finalproject_group18_lawfirm.NabilaBashar_2310973.User;
+
 public class LegalSecretary extends User implements Serializable {
     private int employeeId,assignedLawyerId;
     private String OfficeExtension;
 
     public LegalSecretary(int employeeId, int assignedLawyerId, String officeExtension) {
+        super();
         this.employeeId = employeeId;
         this.assignedLawyerId = assignedLawyerId;
         OfficeExtension = officeExtension;
@@ -70,4 +73,5 @@ public class LegalSecretary extends User implements Serializable {
                 ", OfficeExtension='" + OfficeExtension + '\'' +
                 '}';
     }
+
 }

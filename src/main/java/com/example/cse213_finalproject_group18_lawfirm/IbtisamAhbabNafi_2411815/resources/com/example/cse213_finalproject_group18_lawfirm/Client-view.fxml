@@ -8,7 +8,7 @@
             style="-fx-background-color: #F5F7FA;"
             xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.cse213_finalproject_group18_lawfirm.ClientDashboardController">
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.IbtisamAhbabNafi_2411815.ClientDashboardController">
 
     <!-- SIDEBAR -->
     <AnchorPane prefWidth="190.0"
@@ -34,7 +34,7 @@
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
             <Button fx:id="casesButton" text="▣   My Cases" onAction="#handleMyCases" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
-            <Button fx:id="documentsButton" text="▤   My Documents" prefHeight="36.0"
+            <Button fx:id="documentsButton" text="▤   My Documents" onAction="#handleMyDocuments" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
             <Button fx:id="appointmentsButton" text="▦   Appointments" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
