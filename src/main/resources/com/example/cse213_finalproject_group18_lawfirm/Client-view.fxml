@@ -28,9 +28,9 @@
                    style="-fx-font-size: 9px; -fx-font-weight: bold;"/>
             <Label text=" " prefHeight="8.0"/>
 
-            <Button fx:id="dashboardButton" text="⌂   Dashboard" prefHeight="36.0"
+            <Button fx:id="dashboardButton" text="⌂   Dashboard" onAction="#handleDashboard" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: #365C89; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
-            <Button fx:id="consultationButton" text="▣   Request Consultation" prefHeight="36.0"
+            <Button fx:id="consultationButton" text="▣   Request Consultation" onAction="#handleConsultation" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
             <Button fx:id="casesButton" text="▣   My Cases" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
@@ -45,7 +45,7 @@
             <Button fx:id="feedbackButton" text="☆   Feedback" prefHeight="36.0"
                     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6px; -fx-alignment: CENTER_LEFT;"/>
         </VBox>
-        <Button fx:id="logoutButton" text="↪   Logout" prefHeight="36.0"
+        <Button fx:id="logoutButton" text="↪   Logout" onAction="#handleLogout" prefHeight="36.0"
                 AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0"
                 AnchorPane.bottomAnchor="16.0"
                 style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px; -fx-border-color: #7890AC; -fx-border-radius: 6px; -fx-background-radius: 6px;"/>

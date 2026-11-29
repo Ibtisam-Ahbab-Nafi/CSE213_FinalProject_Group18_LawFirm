@@ -1,0 +1,134 @@
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefWidth="900.0" prefHeight="580.0"
+            style="-fx-background-color: #F5F7FA;"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.ConsultationController">
+
+    <!-- HEADER -->
+    <AnchorPane prefHeight="78.0"
+                style="-fx-background-color: white;"
+                AnchorPane.topAnchor="0.0"
+                AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0">
+
+        <VBox spacing="4.0"
+              AnchorPane.leftAnchor="25.0"
+              AnchorPane.topAnchor="17.0">
+
+            <Label text="Request Legal Consultation"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #102A4C;"/>
+
+            <Label text="Provide your legal issue and preferred consultation details."
+                   style="-fx-font-size: 11px; -fx-text-fill: #667085;"/>
+
+        </VBox>
+
+    </AnchorPane>
+
+    <!-- FORM CONTAINER -->
+    <VBox spacing="12.0"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 10px;
+                 -fx-border-color: #E0E5EC;
+                 -fx-border-radius: 10px;
+                 -fx-padding: 20px;"
+          AnchorPane.topAnchor="100.0"
+          AnchorPane.leftAnchor="35.0"
+          AnchorPane.rightAnchor="35.0"
+          AnchorPane.bottomAnchor="20.0">
+
+        <!-- PRACTICE AREA -->
+        <Label text="Legal Practice Area"
+               style="-fx-font-weight: bold; -fx-text-fill: #344054;"/>
+
+        <ComboBox fx:id="practiceAreaCombo"
+                  promptText="Select Practice Area"
+                  prefHeight="35.0"
+                  maxWidth="Infinity"/>
+
+        <!-- LEGAL ISSUE -->
+        <Label text="Describe Your Legal Issue"
+               style="-fx-font-weight: bold; -fx-text-fill: #344054;"/>
+
+        <TextArea fx:id="legalIssueArea"
+                  promptText="Describe your legal situation..."
+                  prefHeight="90.0"
+                  wrapText="true"/>
+
+        <!-- PREFERRED LAWYER -->
+        <Label text="Preferred Lawyer"
+               style="-fx-font-weight: bold; -fx-text-fill: #344054;"/>
+
+        <ComboBox fx:id="lawyerCombo"
+                  promptText="Choose a Lawyer"
+                  prefHeight="35.0"
+                  maxWidth="Infinity"/>
+
+        <!-- DATE AND TIME -->
+        <HBox spacing="15.0">
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Preferred Date"
+                       style="-fx-font-weight: bold; -fx-text-fill: #344054;"/>
+
+                <DatePicker fx:id="consultationDatePicker"
+                            promptText="Select Date"
+                            prefHeight="35.0"
+                            maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Preferred Time"
+                       style="-fx-font-weight: bold; -fx-text-fill: #344054;"/>
+
+                <ComboBox fx:id="timeCombo"
+                          promptText="Select Time"
+                          prefHeight="35.0"
+                          maxWidth="Infinity"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- CONSULTATION METHOD -->
+        <Label text="Consultation Method"
+               style="-fx-font-weight: bold; -fx-text-fill: #344054;"/>
+
+        <ComboBox fx:id="methodCombo"
+                  promptText="Select Consultation Method"
+                  prefHeight="35.0"
+                  maxWidth="Infinity"/>
+
+        <!-- STATUS MESSAGE -->
+        <Label fx:id="statusLabel"
+               wrapText="true"
+               style="-fx-font-size: 11px; -fx-text-fill: #D14343;"/>
+
+        <!-- ACTION BUTTONS -->
+        <HBox spacing="12.0" alignment="CENTER_RIGHT">
+
+            <Button text="Back to Dashboard"
+                    onAction="#handleBack"
+                    prefHeight="36.0"
+                    style="-fx-background-color: #E8EDF4;
+                           -fx-text-fill: #344054;
+                           -fx-background-radius: 6px;"/>
+
+            <Button fx:id="submitButton"
+                    text="Submit Request"
+                    onAction="#handleSubmit"
+                    prefHeight="36.0"
+                    style="-fx-background-color: #2864B4;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 6px;"/>
+
+        </HBox>
+
+    </VBox>
+
+</AnchorPane>
+
