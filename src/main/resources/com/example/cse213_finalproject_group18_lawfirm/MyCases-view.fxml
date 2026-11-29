@@ -1,0 +1,250 @@
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefWidth="900.0"
+            prefHeight="580.0"
+            style="-fx-background-color: #F5F7FA;"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.MyCasesController">
+
+    <!-- HEADER -->
+    <AnchorPane prefHeight="78.0"
+                style="-fx-background-color: white;"
+                AnchorPane.topAnchor="0.0"
+                AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0">
+
+        <VBox spacing="4.0"
+              AnchorPane.leftAnchor="25.0"
+              AnchorPane.topAnchor="17.0">
+
+            <Label text="My Legal Cases"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <Label text="Monitor your legal cases and their progress."
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #667085;"/>
+
+        </VBox>
+
+    </AnchorPane>
+
+    <!-- MAIN CONTENT -->
+    <VBox spacing="12.0"
+          AnchorPane.topAnchor="95.0"
+          AnchorPane.leftAnchor="25.0"
+          AnchorPane.rightAnchor="25.0"
+          AnchorPane.bottomAnchor="18.0">
+
+        <!-- CASE SUMMARY -->
+        <HBox spacing="12.0">
+
+            <VBox spacing="5.0"
+                  prefWidth="270.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 8px;
+                         -fx-border-color: #E0E5EC;
+                         -fx-padding: 12px;">
+
+                <Label text="Total Cases"
+                       style="-fx-text-fill: #667085;"/>
+
+                <Label fx:id="totalCasesLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #102A4C;"/>
+
+            </VBox>
+
+            <VBox spacing="5.0"
+                  prefWidth="270.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 8px;
+                         -fx-border-color: #E0E5EC;
+                         -fx-padding: 12px;">
+
+                <Label text="Ongoing Cases"
+                       style="-fx-text-fill: #667085;"/>
+
+                <Label fx:id="ongoingCasesLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #16A36A;"/>
+
+            </VBox>
+
+            <VBox spacing="5.0"
+                  prefWidth="270.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 8px;
+                         -fx-border-color: #E0E5EC;
+                         -fx-padding: 12px;">
+
+                <Label text="Completed Cases"
+                       style="-fx-text-fill: #667085;"/>
+
+                <Label fx:id="completedCasesLabel"
+                       text="0"
+                       style="-fx-font-size: 23px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #2864B4;"/>
+
+            </VBox>
+
+        </HBox>
+
+        <!-- CASE TABLE -->
+        <Label text="My Legal Cases"
+               style="-fx-font-size: 16px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #102A4C;"/>
+
+        <TableView fx:id="casesTable"
+                   prefHeight="155.0"
+                   VBox.vgrow="ALWAYS">
+
+            <columns>
+
+                <TableColumn fx:id="caseIdColumn"
+                             text="Case ID"
+                             prefWidth="145.0"/>
+
+                <TableColumn fx:id="caseTypeColumn"
+                             text="Practice Area"
+                             prefWidth="170.0"/>
+
+                <TableColumn fx:id="caseTitleColumn"
+                             text="Case Title"
+                             prefWidth="210.0"/>
+
+                <TableColumn fx:id="caseStatusColumn"
+                             text="Status"
+                             prefWidth="140.0"/>
+
+                <TableColumn fx:id="lawyerColumn"
+                             text="Assigned Lawyer"
+                             prefWidth="160.0"/>
+
+            </columns>
+
+            <placeholder>
+                <Label text="No legal cases available yet."/>
+            </placeholder>
+
+        </TableView>
+
+        <!-- CASE DETAILS -->
+        <Label text="Case Progress Information"
+               style="-fx-font-size: 16px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #102A4C;"/>
+
+        <TabPane fx:id="caseDetailsTabPane"
+                 prefHeight="190.0"
+                 VBox.vgrow="ALWAYS">
+
+            <!-- CASE STATUS -->
+            <Tab text="Case Status" closable="false">
+
+                <VBox spacing="8.0"
+                      style="-fx-padding: 12px;">
+
+                    <Label fx:id="selectedCaseLabel"
+                           text="Select a case to view its information."
+                           wrapText="true"
+                           style="-fx-font-size: 13px;
+                                  -fx-text-fill: #344054;"/>
+
+                    <Label fx:id="caseStatusDetailLabel"
+                           text="Current Status: Not Selected"
+                           style="-fx-font-size: 12px;
+                                  -fx-text-fill: #667085;"/>
+
+                </VBox>
+
+            </Tab>
+
+            <!-- CASE TIMELINE -->
+            <Tab text="Case Timeline" closable="false">
+
+                <VBox spacing="8.0"
+                      style="-fx-padding: 12px;">
+
+                    <Label text="Case Activities"
+                           style="-fx-font-weight: bold;
+                                  -fx-text-fill: #102A4C;"/>
+
+                    <ListView fx:id="timelineList"
+                              prefHeight="110.0"/>
+
+                </VBox>
+
+            </Tab>
+
+            <!-- HEARINGS AND DEADLINES -->
+            <Tab text="Hearings &amp; Deadlines"
+                 closable="false">
+
+                <VBox spacing="8.0"
+                      style="-fx-padding: 12px;">
+
+                    <Label text="Upcoming Hearings and Important Deadlines"
+                           style="-fx-font-weight: bold;
+                                  -fx-text-fill: #102A4C;"/>
+
+                    <ListView fx:id="hearingsList"
+                              prefHeight="110.0"/>
+
+                </VBox>
+
+            </Tab>
+
+            <!-- RECENT UPDATES -->
+            <Tab text="Recent Updates" closable="false">
+
+                <VBox spacing="8.0"
+                      style="-fx-padding: 12px;">
+
+                    <Label text="Latest Case Updates"
+                           style="-fx-font-weight: bold;
+                                  -fx-text-fill: #102A4C;"/>
+
+                    <ListView fx:id="updatesList"
+                              prefHeight="110.0"/>
+
+                </VBox>
+
+            </Tab>
+
+        </TabPane>
+
+        <!-- BACK BUTTON -->
+        <HBox spacing="10.0" alignment="CENTER_RIGHT">
+
+            <Button fx:id="documentsButton"
+                    text="View Case Documents"
+                    onAction="#handleOpenDocuments"
+                    prefHeight="34.0"
+                    style="-fx-background-color: #16A36A;
+                   -fx-text-fill: white;
+                   -fx-background-radius: 6px;"/>
+
+            <Button fx:id="backButton"
+                    text="Back to Dashboard"
+                    onAction="#handleBack"
+                    prefHeight="34.0"
+                    style="-fx-background-color: #2864B4;
+                   -fx-text-fill: white;
+                   -fx-background-radius: 6px;"/>
+
+        </HBox>
+
+    </VBox>
+
+</AnchorPane>

@@ -9,7 +9,6 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ClientDashboardController {
@@ -139,6 +138,37 @@ public class ClientDashboardController {
             stage.setScene(scene);
 
             stage.setTitle("Law Firm Portal - Request Consultation");
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+
+    @FXML
+    private void handleMyCases() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("MyCases-view.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            MyCasesController controller =
+                    loader.getController();
+
+            controller.setClient(client);
+
+            Stage stage = (Stage) casesButton.getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Law Firm Portal - My Cases");
 
         } catch (IOException e) {
 

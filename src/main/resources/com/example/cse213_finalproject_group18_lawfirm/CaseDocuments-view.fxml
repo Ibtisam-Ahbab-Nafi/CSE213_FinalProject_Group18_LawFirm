@@ -1,0 +1,182 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefWidth="900.0"
+            prefHeight="580.0"
+            style="-fx-background-color: #F5F7FA;"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cse213_finalproject_group18_lawfirm.CaseDocumentsController">
+
+    <!-- HEADER -->
+    <AnchorPane prefHeight="78.0"
+                style="-fx-background-color: white;"
+                AnchorPane.topAnchor="0.0"
+                AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0">
+
+        <VBox spacing="4.0"
+              AnchorPane.leftAnchor="25.0"
+              AnchorPane.topAnchor="17.0">
+
+            <Label text="Case Documents"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <Label text="Upload and manage documents associated with your legal case."
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #667085;"/>
+
+        </VBox>
+
+    </AnchorPane>
+
+    <!-- MAIN CONTENT -->
+    <VBox spacing="12.0"
+          AnchorPane.topAnchor="95.0"
+          AnchorPane.leftAnchor="25.0"
+          AnchorPane.rightAnchor="25.0"
+          AnchorPane.bottomAnchor="18.0">
+
+        <!-- SELECTED CASE -->
+        <VBox spacing="5.0"
+              style="-fx-background-color: white;
+                     -fx-border-color: #E0E5EC;
+                     -fx-background-radius: 8px;
+                     -fx-border-radius: 8px;
+                     -fx-padding: 12px;">
+
+            <Label text="Selected Legal Case"
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #667085;"/>
+
+            <Label fx:id="selectedCaseLabel"
+                   text="No case selected"
+                   style="-fx-font-size: 15px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+        </VBox>
+
+        <!-- EXISTING DOCUMENTS -->
+        <Label text="Documents Associated With This Case"
+               style="-fx-font-size: 15px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #102A4C;"/>
+
+        <TableView fx:id="documentsTable"
+                   prefHeight="170.0"
+                   VBox.vgrow="ALWAYS">
+
+            <columns>
+
+                <TableColumn fx:id="fileNameColumn"
+                             text="File Name"
+                             prefWidth="270.0"/>
+
+                <TableColumn fx:id="documentTypeColumn"
+                             text="Document Type"
+                             prefWidth="190.0"/>
+
+                <TableColumn fx:id="uploadDateColumn"
+                             text="Upload Date"
+                             prefWidth="150.0"/>
+
+                <TableColumn fx:id="uploadStatusColumn"
+                             text="Status"
+                             prefWidth="150.0"/>
+
+            </columns>
+
+            <placeholder>
+                <Label text="No documents uploaded for this case."/>
+            </placeholder>
+
+        </TableView>
+
+        <!-- UPLOAD SECTION -->
+        <VBox spacing="9.0"
+              style="-fx-background-color: white;
+                     -fx-border-color: #E0E5EC;
+                     -fx-background-radius: 8px;
+                     -fx-border-radius: 8px;
+                     -fx-padding: 13px;">
+
+            <Label text="Upload New Document"
+                   style="-fx-font-size: 15px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #102A4C;"/>
+
+            <!-- FILE SELECTION -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+
+                <Button fx:id="chooseFileButton"
+                        text="Choose File"
+                        onAction="#handleChooseFile"
+                        prefHeight="32.0"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+                <Label fx:id="selectedFileLabel"
+                       text="No file selected"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #667085;"/>
+
+            </HBox>
+
+            <!-- DOCUMENT TITLE -->
+            <Label text="Document Title"
+                   style="-fx-font-size: 11px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #344054;"/>
+
+            <TextField fx:id="documentTitleField"
+                       promptText="Enter document title"
+                       prefHeight="32.0"/>
+
+            <!-- DOCUMENT TYPE -->
+            <Label text="Document Type"
+                   style="-fx-font-size: 11px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #344054;"/>
+
+            <ComboBox fx:id="documentTypeCombo"
+                      promptText="Select Document Type"
+                      prefHeight="32.0"
+                      maxWidth="Infinity"/>
+
+            <!-- STATUS MESSAGE -->
+            <Label fx:id="statusLabel"
+                   wrapText="true"
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #D14343;"/>
+
+            <!-- BUTTONS -->
+            <HBox spacing="10.0" alignment="CENTER_RIGHT">
+
+                <Button fx:id="backButton"
+                        text="Back to My Cases"
+                        onAction="#handleBack"
+                        prefHeight="34.0"
+                        style="-fx-background-color: #E8EDF4;
+                               -fx-text-fill: #344054;
+                               -fx-background-radius: 6px;"/>
+
+                <Button fx:id="uploadButton"
+                        text="Upload Document"
+                        onAction="#handleUpload"
+                        prefHeight="34.0"
+                        style="-fx-background-color: #2864B4;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6px;"/>
+
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>
